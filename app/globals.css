@@ -1,0 +1,131 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=DM+Sans:wght@300;400;500;600&family=Bebas+Neue&display=swap');
+
+:root {
+  --cream: #fdf6f0;
+  --cream2: #f5e6d8;
+  --warm: #e8c4a0;
+  --brown: #4a2c1a;
+  --brown-light: #7a4f35;
+  --rose: #c97b7b;
+  --rose-dark: #a85555;
+  --muted: #9a7a6a;
+  --card-bg: rgba(255,255,255,0.6);
+  --shadow: rgba(74,44,26,0.12);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: var(--cream);
+  color: var(--brown);
+  font-family: 'DM Sans', sans-serif;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+.noise-bg {
+  position: fixed;
+  inset: 0;
+  background: 
+    radial-gradient(ellipse at 20% 20%, rgba(201,123,123,0.12) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 80%, rgba(232,196,160,0.2) 0%, transparent 50%),
+    radial-gradient(ellipse at 50% 50%, rgba(245,230,216,0.3) 0%, transparent 70%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.noise-bg::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+  opacity: 0.4;
+  pointer-events: none;
+}
+
+.glass-card {
+  background: rgba(255,255,255,0.55);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(255,255,255,0.8);
+  border-radius: 20px;
+  box-shadow: 0 8px 32px var(--shadow);
+}
+
+.btn-primary {
+  background: var(--brown);
+  color: var(--cream);
+  border: none;
+  padding: 12px 28px;
+  border-radius: 50px;
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 500;
+  font-size: 15px;
+  cursor: pointer;
+  transition: all 0.2s;
+  letter-spacing: 0.02em;
+}
+.btn-primary:hover { background: var(--brown-light); transform: translateY(-1px); box-shadow: 0 6px 20px var(--shadow); }
+
+.btn-outline {
+  background: transparent;
+  color: var(--brown);
+  border: 1.5px solid var(--brown);
+  padding: 12px 28px;
+  border-radius: 50px;
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 500;
+  font-size: 15px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.btn-outline:hover { background: var(--brown); color: var(--cream); transform: translateY(-1px); }
+
+.serif { font-family: 'Playfair Display', serif; }
+.bebas { font-family: 'Bebas Neue', sans-serif; }
+
+input, select {
+  background: rgba(255,255,255,0.7);
+  border: 1.5px solid var(--warm);
+  border-radius: 12px;
+  padding: 12px 16px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 14px;
+  color: var(--brown);
+  width: 100%;
+  outline: none;
+  transition: border-color 0.2s;
+}
+input:focus, select:focus { border-color: var(--brown-light); }
+input::placeholder { color: var(--muted); }
+
+.streak-fire { animation: flicker 1.5s ease-in-out infinite alternate; }
+@keyframes flicker {
+  from { filter: drop-shadow(0 0 4px #ff9f43); }
+  to { filter: drop-shadow(0 0 12px #ee5a24) drop-shadow(0 0 20px #ff9f43); }
+}
+
+.bounce { animation: bounce 2s ease infinite; }
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+.pulse { animation: pulse 2s ease infinite; }
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.6; }
+}
+
+.spin-slow { animation: spin 8s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.fade-in { animation: fadeIn 0.5s ease forwards; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+.leaderboard-row { transition: all 0.2s; }
+.leaderboard-row:hover { transform: translateX(4px); background: rgba(255,255,255,0.8) !important; }
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--cream2); }
+::-webkit-scrollbar-thumb { background: var(--warm); border-radius: 3px; }
